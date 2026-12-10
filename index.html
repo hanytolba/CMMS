@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1f33" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b1f33'/%3E%3Cpath d='M20 6 32 12.7v14.6L20 34 8 27.3V12.7L20 6Z' fill='none' stroke='%231dd3c4' stroke-width='2.2'/%3E%3Cpath d='M14 25v-6.4l6-3.4 6 3.4V25' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="نظام متكامل لإدارة صيانة المباني والأصول وأوامر الشغل والمخزون، يعمل بالكامل من جهة المتصفح."
+  />
+  <title>صيانة | نظام إدارة المرافق</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+
+    <!-- ===================== Sidebar ===================== -->
+    <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 3.5 34.5 11v18L20 36.5 5.5 29V11L20 3.5Z" stroke="currentColor" stroke-width="2.2" />
+            <path d="M13 25.5V18l7-4 7 4v7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M17 25.5v-5h6v5" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <circle cx="20" cy="12.5" r="1.4" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <strong>صيانة</strong>
+          <span>إدارة المرافق والأصول</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">مساحة العمل</div>
+      <nav class="main-nav" id="main-nav">
+        <button class="nav-item active" type="button" data-view="dashboard" data-icon="dashboard">
+          <span class="nav-icon" aria-hidden="true"></span>
+          <span class="nav-label">لوحة المعلومات</span>
+        </button>
+        <button class="nav-item" type="button" data-view="assets" data-icon="assets">
+          <span class="nav-icon" aria-hidden="true"></span>
+          <span class="nav-label">الأصول والمعدات</span>
+          <span class="nav-count" id="nav-assets-count">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="floorplan" data-icon="map">
+          <span class="nav-icon" aria-hidden="true"></span>
+          <span class="nav-label">المخطط التفاعلي</span>
+        </button>
+        <button class="nav-item" type="button" data-view="workorders" data-icon="orders">
+          <span class="nav-icon" aria-hidden="true"></span>
+          <span class="nav-label">أوامر الشغل</span>
+          <span class="nav-count nav-count-alert" id="nav-orders-count">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="inventory" data-icon="inventory">
+          <span class="nav-icon" aria-hidden="true"></span>
+          <span class="nav-label">المخزون وقطع الغيار</span>
+          <span class="nav-count nav-count-warn" id="nav-parts-count">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">النظام</div>
+      <nav class="main-nav">
+        <button class="nav-item" type="button" data-view="settings" data-icon="settings">
+          <span class="nav-icon" aria-hidden="true"></span>
+          <span class="nav-label">النسخ الاحتياطي والإعدادات</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="storage-card">
+        <div class="storage-card-head">
+          <span class="storage-dot" id="storage-dot"></span>
+          <span id="storage-status">حفظ محلي تلقائي</span>
+        </div>
+        <div class="storage-track"><span id="storage-bar"></span></div>
+        <div class="storage-meta">
+          <span id="storage-size">0 KB</span>
+          <span id="storage-updated">—</span>
+        </div>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebar-avatar">م</div>
+        <div class="sidebar-user-copy">
+          <strong id="sidebar-user-name">مدير الصيانة</strong>
+          <span id="sidebar-user-role">إدارة المرافق</span>
+        </div>
+        <span class="user-online" role="img" title="متصل" aria-label="متصل"></span>
+      </div>
+    </aside>
+
+    <!-- ===================== Main ===================== -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="فتح القائمة">
+            <span data-icon-slot="menu"></span>
+          </button>
+          <div class="page-heading">
+            <span class="breadcrumb" id="breadcrumb">مساحة العمل / لوحة المعلومات</span>
+            <h1 id="page-title">لوحة المعلومات</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="role-switch" id="role-switch" role="group" aria-label="تبديل وضع العرض">
+            <button type="button" class="role-btn active" data-role="manager" aria-pressed="true">
+              <span data-icon-slot="manager"></span>
+              <span>مدير</span>
+            </button>
+            <button type="button" class="role-btn" data-role="technician" aria-pressed="false">
+              <span data-icon-slot="wrench"></span>
+              <span>فني</span>
+            </button>
+          </div>
+
+          <label class="tech-picker" id="tech-picker" hidden>
+            <span>الفني الحالي</span>
+            <select id="active-tech-select" aria-label="اختيار الفني الحالي"></select>
+          </label>
+
+          <button class="icon-btn notification-btn" id="notifications-btn" type="button" aria-label="التنبيهات">
+            <span data-icon-slot="bell"></span>
+            <span class="notification-badge" id="notification-badge" hidden>0</span>
+          </button>
+
+          <button class="btn btn-primary topbar-add" id="quick-add-btn" type="button">
+            <span data-icon-slot="plus"></span>
+            <span class="btn-label">أمر شغل جديد</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content" id="main-content">
+        <div class="boot-state">
+          <div class="boot-spinner"></div>
+          <p>جارٍ تحميل بيانات المرافق…</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Overlay roots -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <input
+    type="file"
+    id="import-file"
+    accept=".json,application/json"
+    hidden
+    aria-label="اختيار ملف النسخة الاحتياطية"
+  />
+
+  <noscript>
+    <div class="noscript-warning">
+      يحتاج هذا التطبيق إلى تشغيل JavaScript في المتصفح لعرض البيانات وإدارة الصيانة.
+    </div>
+  </noscript>
+
+  <!-- Scripts: order matters (no modules, no build step) -->
+  <script src="js/data.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/floorplan.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
